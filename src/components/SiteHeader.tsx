@@ -85,7 +85,7 @@ export function SiteHeader({ theme, onToggleTheme }: SiteHeaderProps) {
 
           {/* GitHub Stars Button */}
           <a
-            href="https://github.com/priyanshugrv"
+            href="https://github.com/priyanshugaurav"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-xs text-zinc-500 hover:text-foreground dark:text-zinc-400 transition-colors"

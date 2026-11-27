@@ -3,8 +3,25 @@
     "name": "Priyanshu Gaurav",
     "avatarUrl": "https://i.pinimg.com/736x/12/1f/bb/121fbb30a39c49b47bab7bf02c14eb5c.jpg",
     "title": "Full-Stack Engineer & System Architect",
+    "tagline": "Building high-performance web applications, developer tools, and low-level runtime engines.",
     "roles": [
       "Full-Stack Developer"
+    ],
+    "workMode": "Remote & Founding",
+    "avatarType": "spider",
+    "chips": [
+      {
+        "label": "NanoJS",
+        "sublabel": "C++ Runtime",
+        "url": "https://github.com/priyanshugaurav",
+        "color": "amber",
+        "pulse": true
+      },
+      {
+        "label": "Next.js • TypeScript",
+        "color": "rose",
+        "pulse": false
+      }
     ],
     "location": "Delhi, India",
     "timezone": "Asia/Kolkata",
@@ -13,21 +30,21 @@
     "availabilityStatus": "Available for work",
     "availabilityTooltip": "Open to Full-Time & Founding Roles (Remote & Relocation)",
     "bioParagraphs": [
-      "Full-stack developer who likes building things and figuring out how they work. I architect end-to-end applications with Next.js, React, Node.js, and TypeScript, build my own tools, and even made a JavaScript runtime called [NanoJS](https://github.com/priyanshugrv). I've also built and shipped CRM and ERP software for businesses, with hands-on experience spanning from modern web applications to lower-level programming in C++ and even assembly.",
+      "Full-stack developer who likes building things and figuring out how they work. I architect end-to-end applications with Next.js, React, Node.js, and TypeScript, build my own tools, and even made a JavaScript runtime called [NanoJS](https://github.com/priyanshugaurav). I've also built and shipped CRM and ERP software for businesses, with hands-on experience spanning from modern web applications to lower-level programming in C++ and even assembly.",
       "// I use AI to work faster, but I actually know how every function works under the hood. I was shipping sites long before the AI boom."
     ]
   },
   "social": {
-    "github": "https://github.com/priyanshugrv",
+    "github": "https://github.com/priyanshugaurav",
     "twitter": "https://x.com",
-    "linkedin": "https://linkedin.com/in/priyanshugrv",
+    "linkedin": "https://linkedin.com/in/priyanshugaurav",
     "cal": "https://cal.com"
   },
   "currentFocus": {
     "label": "Building",
     "title": "NanoJS",
     "detail": "Lightweight JS runtime & bytecode engine",
-    "url": "https://github.com/priyanshugrv"
+    "url": "https://github.com/priyanshugaurav"
   },
   "shippedLog": [
     {
@@ -35,7 +52,7 @@
       "project": "NanoJS",
       "description": "Lightweight JavaScript runtime and bytecode interpreter built in C++",
       "badge": "Personal Project",
-      "href": "https://github.com/priyanshugrv"
+      "href": "https://github.com/priyanshugaurav"
     },
     {
       "version": "v1.2",
@@ -49,14 +66,14 @@
       "project": "RolePilot",
       "description": "Autonomous AI agent pipeline for automated job discovery & tailored applications",
       "badge": "Personal & SaaS",
-      "href": "https://github.com/priyanshugrv"
+      "href": "https://github.com/priyanshugaurav"
     },
     {
       "version": "v1.1",
       "project": "QuickSchema",
       "description": "Client mockup tool for instant REST & GraphQL test endpoints",
       "badge": "Freelance",
-      "href": "https://github.com/priyanshugrv"
+      "href": "https://github.com/priyanshugaurav"
     }
   ],
   "techStack": [
@@ -157,7 +174,7 @@
       "period": "2025 — Present",
       "isCurrent": true,
       "location": "Remote",
-      "url": "https://github.com/priyanshugrv",
+      "url": "https://github.com/priyanshugaurav",
       "monogram": "I",
       "description": "Building and shipping independent developer tools and web software, focusing on systems programming, custom runtimes, and lightweight SaaS backends.",
       "bullets": [
@@ -233,7 +250,7 @@
       "title": "NanoJS",
       "subtitle": "Lightweight JS Runtime & Bytecode Engine",
       "badge": "Personal Project",
-      "liveUrl": "https://github.com/priyanshugrv",
+      "liveUrl": "https://github.com/priyanshugaurav",
       "image": "/makedesign.png",
       "summary": "A small JavaScript runtime and bytecode interpreter I built from scratch in C++ to really understand how JS runs under the hood. Handles lexing, parsing, and bytecode execution with quick startup.",
       "metrics": [
@@ -292,7 +309,7 @@
   "contact": {
     "heading": "Get in Touch",
     "description": "Open to full-time engineering roles, founding teams, and select projects.",
-    "email": "contact@priyanshugaurav.space",
+    "email": "info@priyanshugaurav.space",
     "calUrl": "https://cal.com",
     "status": "Open for Roles"
   },
@@ -301,13 +318,13 @@
     "name": "Priyanshu Gaurav",
     "title": "Full-Stack Product Engineer & System Architect",
     "location": "Jaipur, India",
-    "email": "contact@priyanshugaurav.space",
-    "github": "https://github.com/priyanshugrv",
-    "githubDisplay": "github.com/priyanshugrv",
-    "linkedin": "https://linkedin.com/in/priyanshugrv",
-    "linkedinDisplay": "linkedin.com/in/priyanshugrv",
+    "email": "info@priyanshugaurav.space",
+    "github": "https://github.com/priyanshugaurav",
+    "githubDisplay": "github.com/priyanshugaurav",
+    "linkedin": "https://linkedin.com/in/priyanshugaurav",
+    "linkedinDisplay": "linkedin.com/in/priyanshugaurav",
     "twitter": "https://x.com",
-    "twitterDisplay": "x.com/priyanshugrv",
+    "twitterDisplay": "x.com/priyanshugaurav",
     "summary": "Full-stack product engineer with proven expertise architecting high-throughput distributed systems, real-time streaming architectures, and high-craft user interfaces. Experienced taking zero-to-one products to tens of thousands of active users with an obsession for performance, sub-second latency, and clean systems design.",
     "highlights": [
       "Engineered production platforms handling 40,000+ monthly active users with zero downtime.",
@@ -319,7 +336,7 @@
       {
         "role": "Full-Stack & Systems Engineer",
         "company": "Independent / Builder",
-        "url": "https://github.com/priyanshugrv",
+        "url": "https://github.com/priyanshugaurav",
         "period": "2025 — Present",
         "location": "Remote · Systems Engineering, Web Tooling, SaaS",
         "bullets": [
@@ -346,8 +363,8 @@
         "name": "NanoJS",
         "tag": "Lightweight JS Runtime & Bytecode Engine",
         "stack": "C++ · Linux · Bytecode VM · Git",
-        "liveUrl": "https://github.com/priyanshugrv",
-        "githubUrl": "https://github.com/priyanshugrv",
+        "liveUrl": "https://github.com/priyanshugaurav",
+        "githubUrl": "https://github.com/priyanshugaurav",
         "description": "Custom JavaScript runtime and bytecode interpreter built from scratch in C++ featuring a hand-rolled lexer, recursive descent parser, and stack-based virtual machine."
       },
       {
@@ -355,7 +372,7 @@
         "tag": "Headless Form Backend & Webhook Engine",
         "stack": "Next.js · TypeScript · Node.js · MongoDB",
         "liveUrl": "https://orbitform.space",
-        "githubUrl": "https://github.com/priyanshugrv",
+        "githubUrl": "https://github.com/priyanshugaurav",
         "description": "Minimalist form backend allowing any static website or landing page to collect submissions with automatic honeypot spam protection, instant email alerts, and webhook forwarding."
       }
     ],
@@ -380,9 +397,9 @@
       "role": "Creator & Solo Developer",
       "status": "Active Project",
       "year": "2024 — Present",
-      "domain": "github.com/priyanshugrv",
+      "domain": "github.com/priyanshugaurav",
       "image": "/makedesign.png",
-      "githubUrl": "https://github.com/priyanshugrv",
+      "githubUrl": "https://github.com/priyanshugaurav",
       "nextSlug": "orbitform",
       "nextTitle": "OrbitForm",
       "stats": [

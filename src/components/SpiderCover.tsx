@@ -1,9 +1,7 @@
-import React, { useRef, useEffect, useState, useCallback } from "react";
-import { SPIDERMAN_BEADS } from "../data/spidermanData";
+import React, { useRef, useEffect, useCallback } from "react";
+import { SPIDER_PIXELS, type SpiderPixel } from "../data/spidermanData";
 
-type InteractionMode = "repel" | "vortex" | "web";
-
-interface Particle {
+interface PixelParticle {
   homeX: number;
   homeY: number;
   x: number;
@@ -14,8 +12,21 @@ interface Particle {
   g: number;
   b: number;
   size: number;
-  mass: number;
+  isEye: boolean;
+  isTendril: boolean;
   dripFactor: number;
+}
+
+interface WebNode {
+  homeX: number;
+  homeY: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  phase: number;
+  color: string;
 }
 
 interface Shockwave {
@@ -31,30 +42,21 @@ export const SpiderCover: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const [mode, setMode] = useState<InteractionMode>("repel");
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, glareX: 50, glareY: 50 });
-  const [isHovered, setIsHovered] = useState(false);
-  const [beadCount] = useState(SPIDERMAN_BEADS.length);
-
-  // Mutable animation state inside ref to ensure silky smooth 60fps
+  // Mutable animation state inside ref for 60fps rendering without re-renders
   const stateRef = useRef({
-    particles: [] as Particle[],
-    mouse: { x: -1000, y: -1000, active: false, px: -1000, py: -1000 },
+    particles: [] as PixelParticle[],
+    webNodes: [] as WebNode[],
+    spokes: [] as Array<{ x1: number; y1: number; x2: number; y2: number }>,
+    mouse: { x: -1000, y: -1000, active: false },
     shockwaves: [] as Shockwave[],
     isInView: true,
     width: 0,
     height: 0,
     dpr: 1,
     time: 0,
-    mode: "repel" as InteractionMode,
   });
 
-  // Sync mode to ref
-  useEffect(() => {
-    stateRef.current.mode = mode;
-  }, [mode]);
-
-  // Initialize and run Canvas Particle Simulation
+  // Initialize and run Canvas Pixel Simulation
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
@@ -69,6 +71,8 @@ export const SpiderCover: React.FC = () => {
       const rect = container.getBoundingClientRect();
       const w = rect.width;
       const h = rect.height;
+      if (w === 0 || h === 0) return;
+
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       stateRef.current.width = w;
@@ -80,38 +84,107 @@ export const SpiderCover: React.FC = () => {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
 
-      // Scale Spider-Man Perler bead grid to fit nicely inside canvas
-      // Aspect ratio of the original grid: width 56, height 81 (~0.69)
+      // Scale Spider-Man Pixel Grid
+      // Grid: 56 cols x 80 rows
       const gridW = 56;
-      const gridH = 81;
-      const fitScale = Math.min((w * 0.88) / gridW, (h * 0.88) / gridH);
+      const gridH = 80;
+      const fitScale = Math.min((w * 0.90) / gridW, (h * 0.88) / gridH);
       const offsetX = (w - gridW * fitScale) / 2;
-      const offsetY = (h - gridH * fitScale) / 2 + 2;
-      const beadSize = fitScale * 0.46;
+      const offsetY = (h - gridH * fitScale) / 2;
+      const tileSize = Math.max(1, fitScale * 0.96);
 
-      // Initialize / map beads
-      stateRef.current.particles = SPIDERMAN_BEADS.map(([nx, ny, r, g, b]) => {
-        const hx = nx * gridW * fitScale + offsetX;
-        const hy = ny * gridH * fitScale + offsetY;
-
-        // Tendrils at the bottom have a higher drip factor
-        const dripFactor = Math.max(0, (ny - 0.55) / 0.45);
+      // 1. Initialize Spider-Man Pixels
+      stateRef.current.particles = SPIDER_PIXELS.map((p: SpiderPixel) => {
+        const hx = p.col * fitScale + offsetX;
+        const hy = p.row * fitScale + offsetY;
+        const dripFactor = Math.max(0, (p.row - 50) / 30);
 
         return {
           homeX: hx,
           homeY: hy,
-          x: hx + (Math.random() - 0.5) * 6,
-          y: hy + (Math.random() - 0.5) * 6,
-          vx: (Math.random() - 0.5) * 1.5,
-          vy: (Math.random() - 0.5) * 1.5,
-          r,
-          g,
-          b,
-          size: beadSize,
-          mass: 0.8 + Math.random() * 0.4,
+          x: hx,
+          y: hy,
+          vx: 0,
+          vy: 0,
+          r: p.r,
+          g: p.g,
+          b: p.b,
+          size: tileSize,
+          isEye: p.isEye,
+          isTendril: p.isTendril,
           dripFactor,
         };
       });
+
+      // 2. Initialize Ambient Web Nodes spanning left and right wings
+      const leftWidth = Math.max(20, offsetX - 25);
+      const rightStart = offsetX + gridW * fitScale + 25;
+      const rightWidth = Math.max(20, w - rightStart - 25);
+      const newWebNodes: WebNode[] = [];
+
+      const nodeColors = [
+        "rgba(225, 29, 72, 0.75)",   // Crimson
+        "rgba(244, 63, 94, 0.65)",   // Rose
+        "rgba(245, 158, 11, 0.65)",  // Amber
+        "rgba(56, 189, 248, 0.65)",  // Ice-cyan
+        "rgba(161, 161, 170, 0.45)", // Slate
+      ];
+
+      // Left wing nodes (14 nodes)
+      for (let i = 0; i < 14; i++) {
+        const hx = 24 + Math.random() * leftWidth;
+        const hy = 16 + Math.random() * (h - 32);
+        newWebNodes.push({
+          homeX: hx,
+          homeY: hy,
+          x: hx,
+          y: hy,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          size: 1.8 + Math.random() * 1.6,
+          phase: Math.random() * Math.PI * 2,
+          color: nodeColors[i % nodeColors.length],
+        });
+      }
+
+      // Right wing nodes (14 nodes)
+      for (let i = 0; i < 14; i++) {
+        const hx = rightStart + Math.random() * rightWidth;
+        const hy = 16 + Math.random() * (h - 32);
+        newWebNodes.push({
+          homeX: hx,
+          homeY: hy,
+          x: hx,
+          y: hy,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          size: 1.8 + Math.random() * 1.6,
+          phase: Math.random() * Math.PI * 2,
+          color: nodeColors[(i + 2) % nodeColors.length],
+        });
+      }
+
+      stateRef.current.webNodes = newWebNodes;
+
+      // 3. Spider-Web Anchor Spokes connecting Spider-Man to the outer perimeter
+      const centerX = w / 2;
+      const spokes: Array<{ x1: number; y1: number; x2: number; y2: number }> = [
+        // Left anchors
+        { x1: offsetX + 4, y1: offsetY + 18 * fitScale, x2: 0, y2: h * 0.18 },
+        { x1: offsetX + 2, y1: offsetY + 42 * fitScale, x2: 0, y2: h * 0.50 },
+        { x1: offsetX + 6, y1: offsetY + 65 * fitScale, x2: 0, y2: h * 0.82 },
+        // Right anchors
+        { x1: offsetX + gridW * fitScale - 4, y1: offsetY + 18 * fitScale, x2: w, y2: h * 0.18 },
+        { x1: offsetX + gridW * fitScale - 2, y1: offsetY + 42 * fitScale, x2: w, y2: h * 0.50 },
+        { x1: offsetX + gridW * fitScale - 6, y1: offsetY + 65 * fitScale, x2: w, y2: h * 0.82 },
+        // Top & Bottom diagonal web anchors
+        { x1: centerX - 18 * fitScale, y1: offsetY + 2, x2: w * 0.22, y2: 0 },
+        { x1: centerX + 18 * fitScale, y1: offsetY + 2, x2: w * 0.78, y2: 0 },
+        { x1: centerX - 12 * fitScale, y1: offsetY + gridH * fitScale - 4, x2: w * 0.28, y2: h },
+        { x1: centerX + 12 * fitScale, y1: offsetY + gridH * fitScale - 4, x2: w * 0.72, y2: h },
+      ];
+
+      stateRef.current.spokes = spokes;
     };
 
     setupDimensions();
@@ -138,119 +211,188 @@ export const SpiderCover: React.FC = () => {
       lastTime = now;
       stateRef.current.time += dt;
 
-      const { width: w, height: h, dpr, mouse, particles, shockwaves, time } = stateRef.current;
-      const currentMode = stateRef.current.mode;
+      const { width: w, height: h, dpr, mouse, particles, webNodes, spokes, shockwaves, time } = stateRef.current;
+      if (w === 0 || h === 0 || particles.length === 0) return;
 
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, w, h);
 
       // 1. Ambient Background Glow Behind Spider-Man
-      const ambientGlow = ctx.createRadialGradient(w / 2, h / 2 - 10, 20, w / 2, h / 2 - 10, Math.min(w, h) * 0.65);
-      ambientGlow.addColorStop(0, "rgba(225, 29, 72, 0.16)");
-      ambientGlow.addColorStop(0.5, "rgba(225, 29, 72, 0.04)");
+      const ambientGlow = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.min(w, h) * 0.85);
+      ambientGlow.addColorStop(0, "rgba(225, 29, 72, 0.18)");
+      ambientGlow.addColorStop(0.45, "rgba(225, 29, 72, 0.05)");
       ambientGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = ambientGlow;
       ctx.fillRect(0, 0, w, h);
 
-      // 2. Update Shockwaves
+      // 2. Draw Structural Spider-Web Spokes connecting to outer edges
+      ctx.lineWidth = 0.75;
+      for (let i = 0; i < spokes.length; i++) {
+        const s = spokes[i];
+        // Organic web sag
+        const midX = (s.x1 + s.x2) / 2;
+        const midY = (s.y1 + s.y2) / 2 + Math.sin(time * 1.5 + i) * 3;
+
+        ctx.beginPath();
+        ctx.moveTo(s.x1, s.y1);
+        ctx.quadraticCurveTo(midX, midY, s.x2, s.y2);
+        ctx.strokeStyle = "rgba(225, 29, 72, 0.12)";
+        ctx.stroke();
+      }
+
+      // 3. Draw Interconnecting Web Strands between adjacent Web Nodes
+      for (let i = 0; i < webNodes.length; i++) {
+        const n1 = webNodes[i];
+        for (let j = i + 1; j < webNodes.length; j++) {
+          const n2 = webNodes[j];
+          const dx = n1.x - n2.x;
+          const dy = n1.y - n2.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 75 * 75) {
+            const alpha = (1 - Math.sqrt(distSq) / 75) * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(n1.x, n1.y);
+            ctx.lineTo(n2.x, n2.y);
+            ctx.strokeStyle = `rgba(225, 29, 72, ${alpha})`;
+            ctx.lineWidth = 0.65;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // 4. Update and Render Ambient Floating Web Nodes
+      const hoverRadius = Math.min(w, h) * 0.24;
+
+      for (let i = 0; i < webNodes.length; i++) {
+        const n = webNodes[i];
+
+        // Idle drift floating physics
+        const idleX = Math.cos(time * 1.2 + n.phase) * 4;
+        const idleY = Math.sin(time * 1.5 + n.phase) * 3.5;
+        const targetX = n.homeX + idleX;
+        const targetY = n.homeY + idleY;
+
+        // Mouse interaction on web nodes
+        if (mouse.active) {
+          const dx = n.x - mouse.x;
+          const dy = n.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < hoverRadius * 1.2 && dist > 0.01) {
+            const factor = 1 - dist / (hoverRadius * 1.2);
+            const force = factor * factor * 2.2;
+            n.vx += (dx / dist) * force;
+            n.vy += (dy / dist) * force;
+          }
+        }
+
+        // Spring recovery
+        n.vx += (targetX - n.x) * 0.12;
+        n.vy += (targetY - n.y) * 0.12;
+        n.vx *= 0.80;
+        n.vy *= 0.80;
+
+        n.x += n.vx;
+        n.y += n.vy;
+
+        // Render Web Node Pixel / Diamond
+        ctx.fillStyle = n.color;
+        ctx.fillRect(n.x - n.size / 2, n.y - n.size / 2, n.size, n.size);
+
+        // Subtle specular glow on select nodes
+        if (i % 3 === 0) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.size * 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(244, 63, 94, 0.10)";
+          ctx.fill();
+        }
+      }
+
+      // 5. Update Shockwaves
       for (let sIdx = shockwaves.length - 1; sIdx >= 0; sIdx--) {
         const sw = shockwaves[sIdx];
-        sw.radius += 380 * dt;
+        sw.radius += 320 * dt;
         sw.alpha = Math.max(0, 1 - sw.radius / sw.maxRadius);
 
-        // Draw visual shockwave ring
         ctx.beginPath();
         ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(244, 63, 94, ${sw.alpha * 0.6})`;
-        ctx.lineWidth = 2.5;
-        ctx.shadowColor = "#e11d48";
-        ctx.shadowBlur = 12;
+        ctx.strokeStyle = `rgba(244, 63, 94, ${sw.alpha * 0.65})`;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
-        ctx.shadowBlur = 0;
 
         if (sw.radius >= sw.maxRadius) {
           shockwaves.splice(sIdx, 1);
         }
       }
 
-      // 3. Spider-Web Strands to Nearest Beads (Web Mode or Active Repel)
-      const closeBeads: Array<{ x: number; y: number; dist: number }> = [];
-      const hoverRadius = Math.min(w, h) * 0.38;
-
+      // 6. Interactive Cursor Web Filaments Connecting to Nearest Elements (Across Full Canvas)
       if (mouse.active) {
-        // Collect beads near cursor
-        for (let i = 0; i < particles.length; i += 2) {
+        let connected = 0;
+
+        // Connect to nearest Spider-Man pixels
+        for (let i = 0; i < particles.length && connected < 3; i += 5) {
           const p = particles[i];
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < hoverRadius * hoverRadius) {
-            closeBeads.push({ x: p.x, y: p.y, dist: Math.sqrt(distSq) });
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < hoverRadius) {
+            connected++;
+            const opacity = (1 - dist / hoverRadius) * 0.40;
+            ctx.beginPath();
+            ctx.moveTo(mouse.x, mouse.y);
+            const midX = (mouse.x + p.x) / 2;
+            const midY = (mouse.y + p.y) / 2 + dist * 0.05;
+            ctx.quadraticCurveTo(midX, midY, p.x, p.y);
+            ctx.strokeStyle = `rgba(244, 63, 94, ${opacity})`;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
           }
         }
 
-        // Sort and connect 5 closest with spider-web tension lines
-        closeBeads.sort((a, b) => a.dist - b.dist);
-        const webCount = Math.min(closeBeads.length, currentMode === "web" ? 10 : 5);
+        // Connect to nearest Web Nodes on the left or right wings
+        for (let i = 0; i < webNodes.length && connected < 5; i++) {
+          const n = webNodes[i];
+          const dx = n.x - mouse.x;
+          const dy = n.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
 
-        for (let wi = 0; wi < webCount; wi++) {
-          const target = closeBeads[wi];
-          const opacity = Math.max(0, (1 - target.dist / hoverRadius) * 0.7);
-
-          ctx.beginPath();
-          ctx.moveTo(mouse.x, mouse.y);
-          // Subtle quadratic curve for organic web sag
-          const midX = (mouse.x + target.x) / 2;
-          const midY = (mouse.y + target.y) / 2 + (target.dist * 0.08);
-          ctx.quadraticCurveTo(midX, midY, target.x, target.y);
-          ctx.strokeStyle = `rgba(244, 63, 94, ${opacity})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
+          if (dist < hoverRadius * 1.1) {
+            connected++;
+            const opacity = (1 - dist / (hoverRadius * 1.1)) * 0.45;
+            ctx.beginPath();
+            ctx.moveTo(mouse.x, mouse.y);
+            const midX = (mouse.x + n.x) / 2;
+            const midY = (mouse.y + n.y) / 2 + dist * 0.04;
+            ctx.quadraticCurveTo(midX, midY, n.x, n.y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${opacity})`;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+          }
         }
       }
 
-      // 4. Update Particle Physics and Draw Beads
-      const springK = 85; // Spring force stiffness
-      const damping = 0.88; // Velocity decay
-
+      // 7. Stable Particle Physics & Spider-Man Pixel Rendering
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Idle organic sway / breathing effect on tendrils
-        const idleOffsetY = Math.sin(time * 2.2 + p.homeX * 0.03) * p.dripFactor * 5;
+        // Idle gentle breathing on tendrils
+        const idleOffsetY = Math.sin(time * 2.0 + p.homeX * 0.04) * p.dripFactor * 2.0;
         const targetX = p.homeX;
         const targetY = p.homeY + idleOffsetY;
 
-        // Interaction Forces
+        // Subtle Mouse Repulsion Force
         if (mouse.active) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
           const dist = Math.hypot(dx, dy);
 
-          if (dist < hoverRadius && dist > 0.001) {
+          if (dist < hoverRadius && dist > 0.01) {
             const factor = 1 - dist / hoverRadius;
-
-            if (currentMode === "repel") {
-              // Elastic repulsion
-              const force = factor * factor * 550;
-              p.vx += (dx / dist) * force * dt;
-              p.vy += (dy / dist) * force * dt;
-            } else if (currentMode === "vortex") {
-              // Swirling vortex around cursor
-              const tangentX = -dy / dist;
-              const tangentY = dx / dist;
-              const vortexForce = factor * 420;
-              const pullForce = (dist - hoverRadius * 0.4) * 4;
-
-              p.vx += (tangentX * vortexForce - (dx / dist) * pullForce) * dt;
-              p.vy += (tangentY * vortexForce - (dy / dist) * pullForce) * dt;
-            } else if (currentMode === "web") {
-              // Elastic pull towards cursor
-              const pull = factor * 280;
-              p.vx -= (dx / dist) * pull * dt;
-              p.vy -= (dy / dist) * pull * dt;
-            }
+            const force = factor * factor * 2.6;
+            p.vx += (dx / dist) * force;
+            p.vy += (dy / dist) * force;
           }
         }
 
@@ -262,38 +404,37 @@ export const SpiderCover: React.FC = () => {
           const sdist = Math.hypot(sdx, sdy);
           const diff = Math.abs(sdist - sw.radius);
 
-          if (diff < 32 && sdist > 0.1) {
-            const impulse = (1 - diff / 32) * sw.strength * sw.alpha;
+          if (diff < 20 && sdist > 0.1) {
+            const impulse = (1 - diff / 20) * 4.5 * sw.alpha;
             p.vx += (sdx / sdist) * impulse;
             p.vy += (sdy / sdist) * impulse;
           }
         }
 
-        // Spring force returning particle to resting position
-        const toHomeX = targetX - p.x;
-        const toHomeY = targetY - p.y;
-        p.vx += toHomeX * springK * dt;
-        p.vy += toHomeY * springK * dt;
+        // Crisp, responsive spring return
+        p.vx += (targetX - p.x) * 0.15;
+        p.vy += (targetY - p.y) * 0.15;
+        p.vx *= 0.78;
+        p.vy *= 0.78;
 
-        // Apply damping
-        p.vx *= damping;
-        p.vy *= damping;
+        // Tight velocity clamp
+        p.vx = Math.max(-5.5, Math.min(5.5, p.vx));
+        p.vy = Math.max(-5.5, Math.min(5.5, p.vy));
 
-        // Step position
-        p.x += p.vx * dt * 60;
-        p.y += p.vy * dt * 60;
+        p.x += p.vx;
+        p.y += p.vy;
 
-        // Render Perler Bead (Circle with glossy highlight)
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        // Render Pixel Tile (Square Micro-tile)
         ctx.fillStyle = `rgb(${p.r}, ${p.g}, ${p.b})`;
-        ctx.fill();
 
-        // Subtle specular highlight on top face for authentic Perler Bead 3D look
-        ctx.beginPath();
-        ctx.arc(p.x - p.size * 0.28, p.y - p.size * 0.28, p.size * 0.35, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
-        ctx.fill();
+        if (p.isEye && p.r > 200 && p.g > 200) {
+          ctx.shadowColor = "#38bdf8";
+          ctx.shadowBlur = 4;
+          ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+          ctx.shadowBlur = 0;
+        } else {
+          ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        }
       }
 
       ctx.restore();
@@ -308,54 +449,32 @@ export const SpiderCover: React.FC = () => {
     };
   }, []);
 
-  // Mouse Move Event Handler (Canvas Physics + 3D Card Tilt)
+  // Mouse Move Event Handler
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const container = containerRef.current;
     if (!container) return;
 
     const rect = container.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    stateRef.current.mouse.px = stateRef.current.mouse.x;
-    stateRef.current.mouse.py = stateRef.current.mouse.y;
-    stateRef.current.mouse.x = x;
-    stateRef.current.mouse.y = y;
+    stateRef.current.mouse.x = e.clientX - rect.left;
+    stateRef.current.mouse.y = e.clientY - rect.top;
     stateRef.current.mouse.active = true;
-
-    // Calculate 3D tilt
-    const normX = (x / rect.width) * 2 - 1;
-    const normY = (y / rect.height) * 2 - 1;
-
-    setTilt({
-      rx: -normY * 7.5,
-      ry: normX * 7.5,
-      glareX: (x / rect.width) * 100,
-      glareY: (y / rect.height) * 100,
-    });
-    setIsHovered(true);
   }, []);
 
   const handleMouseLeave = useCallback(() => {
     stateRef.current.mouse.active = false;
     stateRef.current.mouse.x = -1000;
     stateRef.current.mouse.y = -1000;
-    setTilt({ rx: 0, ry: 0, glareX: 50, glareY: 50 });
-    setIsHovered(false);
   }, []);
 
-  // Touch Move Event Handler (Mobile responsiveness)
+  // Touch Move Event Handler
   const handleTouchMove = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
     if (!e.touches[0]) return;
     const container = containerRef.current;
     if (!container) return;
 
     const rect = container.getBoundingClientRect();
-    const x = e.touches[0].clientX - rect.left;
-    const y = e.touches[0].clientY - rect.top;
-
-    stateRef.current.mouse.x = x;
-    stateRef.current.mouse.y = y;
+    stateRef.current.mouse.x = e.touches[0].clientX - rect.left;
+    stateRef.current.mouse.y = e.touches[0].clientY - rect.top;
     stateRef.current.mouse.active = true;
   }, []);
 
@@ -365,44 +484,26 @@ export const SpiderCover: React.FC = () => {
     stateRef.current.mouse.y = -1000;
   }, []);
 
-  // Click Handler: Fling Shockwave Pulse
+  // Click Handler: Shockwave Pulse
   const handleClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const container = containerRef.current;
     if (!container) return;
 
     const rect = container.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
     stateRef.current.shockwaves.push({
-      x,
-      y,
-      radius: 8,
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      radius: 6,
       maxRadius: Math.max(rect.width, rect.height) * 0.7,
-      strength: 28,
-      alpha: 1,
-    });
-  }, []);
-
-  // Fling all particles outwards (Explode / Scatter trigger)
-  const handleScatterAll = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    const w = stateRef.current.width;
-    const h = stateRef.current.height;
-    stateRef.current.shockwaves.push({
-      x: w / 2,
-      y: h / 2,
-      radius: 5,
-      maxRadius: Math.max(w, h),
-      strength: 35,
+      strength: 15,
       alpha: 1,
     });
   }, []);
 
   return (
-    <section id="cover" className="pt-18 sm:pt-20 mb-6 sm:mb-8">
+    <section id="cover" className="pt-16 sm:pt-18 mb-4 sm:mb-6">
       <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-0">
-        {/* 3D Perspective Card Container */}
+        {/* Card Container: Half Height, Flat (No 3D Movement), Zero Text */}
         <div
           ref={containerRef}
           onMouseMove={handleMouseMove}
@@ -410,80 +511,30 @@ export const SpiderCover: React.FC = () => {
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
           onClick={handleClick}
-          style={{
-            transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-            transition: isHovered ? "transform 0.08s ease-out" : "transform 0.5s ease-out",
-          }}
-          className="relative h-72 sm:h-84 md:h-96 rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-[#fbfbfd] dark:bg-[#09090b] shadow-xs hover:border-rose-500/40 dark:hover:border-rose-500/35 hover:shadow-[0_16px_40px_rgba(225,29,72,0.12)] transition-shadow duration-300 overflow-hidden cursor-crosshair select-none"
+          className="relative h-36 sm:h-40 md:h-44 rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-[#fbfbfd] dark:bg-[#09090b] shadow-xs hover:border-rose-500/35 transition-colors duration-300 overflow-hidden cursor-crosshair select-none"
         >
           {/* Subtle Cyber Blueprint Background Grid */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-30"
+            className="absolute inset-0 pointer-events-none opacity-30 dark:opacity-20"
             style={{
               backgroundImage: `linear-gradient(to right, rgba(120, 120, 120, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(120, 120, 120, 0.12) 1px, transparent 1px)`,
               backgroundSize: "20px 20px",
             }}
           />
 
-          {/* Interactive Dynamic Radial Glare following cursor */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none transition-opacity duration-300"
-            style={{
-              background: `radial-gradient(circle 260px at ${tilt.glareX}% ${tilt.glareY}%, rgba(225, 29, 72, 0.14), transparent 80%)`,
-              opacity: isHovered ? 1 : 0.4,
-            }}
-          />
-
-          {/* Top Header Floating Status Bar */}
-          <div className="absolute top-3 inset-x-3.5 z-20 flex items-center justify-between pointer-events-none">
-            {/* Left: Artwork Title + Live Pulse Beacon */}
-            <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 shadow-2xs font-geist-mono text-[11px] text-zinc-700 dark:text-zinc-300">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
-              </span>
-              <span className="font-semibold text-zinc-900 dark:text-white">Spider-Man</span>
-              <span className="text-zinc-300 dark:text-zinc-700">·</span>
-              <span className="text-zinc-500 dark:text-zinc-400 font-normal hidden sm:inline">
-                {beadCount} Interactive Beads
-              </span>
-            </div>
-
-            {/* Right: Interactive Mode Switcher + Pulse Button */}
-            <div className="flex items-center gap-1.5 pointer-events-auto">
-              <div className="flex items-center gap-1 p-0.5 rounded-lg bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 shadow-2xs font-mono text-[10.5px]">
-                {(["repel", "vortex", "web"] as InteractionMode[]).map((m) => (
-                  <button
-                    key={m}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setMode(m);
-                    }}
-                    className={`px-2 py-0.5 rounded-md capitalize transition-colors cursor-pointer ${
-                      mode === m
-                        ? "bg-rose-500 text-white font-medium shadow-xs"
-                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
-                    }`}
-                  >
-                    {m === "repel" ? "Scatter" : m === "vortex" ? "Vortex" : "Webs"}
-                  </button>
-                ))}
-              </div>
-
-              {/* Shockwave Pulse Trigger */}
-              <button
-                onClick={handleScatterAll}
-                className="p-1.5 rounded-lg bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-rose-500 hover:border-rose-500/40 transition-colors shadow-2xs cursor-pointer"
-                title="Trigger Shockwave Burst"
-                aria-label="Scatter Particles"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-                </svg>
-              </button>
-            </div>
+          {/* Minimalist Viewport Corner Crosshairs */}
+          <div aria-hidden="true" className="absolute top-2.5 left-3 text-[10px] font-mono text-zinc-300 dark:text-zinc-700 pointer-events-none select-none">
+            +
+          </div>
+          <div aria-hidden="true" className="absolute top-2.5 right-3 text-[10px] font-mono text-zinc-300 dark:text-zinc-700 pointer-events-none select-none">
+            +
+          </div>
+          <div aria-hidden="true" className="absolute bottom-2.5 left-3 text-[10px] font-mono text-zinc-300 dark:text-zinc-700 pointer-events-none select-none">
+            +
+          </div>
+          <div aria-hidden="true" className="absolute bottom-2.5 right-3 text-[10px] font-mono text-zinc-300 dark:text-zinc-700 pointer-events-none select-none">
+            +
           </div>
 
           {/* Interactive Simulation Canvas */}
@@ -491,17 +542,6 @@ export const SpiderCover: React.FC = () => {
             ref={canvasRef}
             className="absolute inset-0 block w-full h-full"
           />
-
-          {/* Bottom Hint Banner */}
-          <div className="absolute bottom-2.5 inset-x-3.5 z-20 flex items-center justify-between pointer-events-none text-[10.5px] font-mono text-zinc-400 dark:text-zinc-500">
-            <span className="flex items-center gap-1.5">
-              <span className="w-1 h-1 rounded-full bg-zinc-400 dark:bg-zinc-600" />
-              Hover to scatter · Click for shockwave
-            </span>
-            <span className="hidden sm:inline text-zinc-400 dark:text-zinc-600">
-              60 FPS Physics
-            </span>
-          </div>
         </div>
       </div>
     </section>
