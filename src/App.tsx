@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { BackgroundGrid } from "./components/BackgroundGrid";
 import { Navbar } from "./components/Navbar";
+import { SpiderCover } from "./components/SpiderCover";
 import { Hero } from "./components/Hero";
 import { HireabilityMatrix } from "./components/HireabilityMatrix";
 import { TechStack } from "./components/TechStack";
@@ -63,6 +64,7 @@ export default function App() {
           />
         ) : (
           <>
+            <SpiderCover />
             <Hero />
 
             <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-0">

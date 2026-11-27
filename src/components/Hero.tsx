@@ -144,7 +144,7 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section id="hero" className="pt-18 sm:pt-24 mb-6">
+    <section id="hero" className="mb-6 scroll-mt-20">
       <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-0">
         {/* Bento Hero Header Card */}
         <div className="relative p-4 sm:p-6 md:p-7 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/25 backdrop-blur-sm shadow-xs transition-all hover:border-zinc-300 dark:hover:border-zinc-700/80">
