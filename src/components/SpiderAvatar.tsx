@@ -38,7 +38,11 @@ interface Shockwave {
   alpha: number;
 }
 
-export const SpiderAvatar: React.FC = () => {
+interface SpiderAvatarProps {
+  className?: string;
+}
+
+export const SpiderAvatar: React.FC<SpiderAvatarProps> = ({ className = "" }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -190,11 +194,19 @@ export const SpiderAvatar: React.FC = () => {
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, w, h);
 
-      // 1. Ambient Background Radial Glow
-      const glowAlpha = 0.08 + colorProgress * 0.16;
-      const ambientGlow = ctx.createRadialGradient(w / 2, h / 2 - 5, 8, w / 2, h / 2 - 5, Math.min(w, h) * 0.85);
-      ambientGlow.addColorStop(0, `rgba(225, 29, 72, ${glowAlpha})`);
-      ambientGlow.addColorStop(0.5, `rgba(225, 29, 72, ${glowAlpha * 0.25})`);
+      // 1. Ambient Background Radial Glow (Noir Slate -> Crimson on hover)
+      const isDark = document.documentElement.classList.contains("dark");
+      const baseGlowR = isDark ? 212 : 120;
+      const baseGlowG = isDark ? 212 : 120;
+      const baseGlowB = isDark ? 216 : 130;
+      const glowR = Math.round(baseGlowR * (1 - colorProgress) + 225 * colorProgress);
+      const glowG = Math.round(baseGlowG * (1 - colorProgress) + 29 * colorProgress);
+      const glowB = Math.round(baseGlowB * (1 - colorProgress) + 72 * colorProgress);
+      const glowAlpha = (isDark ? 0.065 : 0.04) + colorProgress * 0.16;
+
+      const ambientGlow = ctx.createRadialGradient(w / 2, h / 2 - 4, 6, w / 2, h / 2 - 4, Math.min(w, h) * 0.72);
+      ambientGlow.addColorStop(0, `rgba(${glowR}, ${glowG}, ${glowB}, ${glowAlpha})`);
+      ambientGlow.addColorStop(0.55, `rgba(${glowR}, ${glowG}, ${glowB}, ${glowAlpha * 0.25})`);
       ambientGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = ambientGlow;
       ctx.fillRect(0, 0, w, h);
@@ -216,9 +228,16 @@ export const SpiderAvatar: React.FC = () => {
           emb.x = Math.random() * w;
         }
 
-        // Render ember
-        const currentAlpha = emb.alpha * (0.3 + colorProgress * 0.7);
-        ctx.fillStyle = `${emb.color}${currentAlpha})`;
+        // Render ember (neutral monochrome in Noir state, colored on hover)
+        if (colorProgress < 0.15) {
+          const monoAlpha = emb.alpha * 0.22;
+          ctx.fillStyle = isDark
+            ? `rgba(212, 212, 216, ${monoAlpha})`
+            : `rgba(82, 82, 91, ${monoAlpha})`;
+        } else {
+          const currentAlpha = emb.alpha * (0.25 + colorProgress * 0.75);
+          ctx.fillStyle = `${emb.color}${currentAlpha})`;
+        }
         ctx.fillRect(emb.x - emb.size / 2, emb.y - emb.size / 2, emb.size, emb.size);
       }
 
@@ -410,26 +429,14 @@ export const SpiderAvatar: React.FC = () => {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
       onClick={handleClick}
-      className="relative shrink-0 w-28 sm:w-32 md:w-36 h-36 sm:h-40 md:h-44 rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-[#fbfbfd] dark:bg-[#0c0c0e] shadow-xs hover:border-rose-500/40 dark:hover:border-rose-500/35 hover:shadow-[0_8px_24px_rgba(225,29,72,0.12)] transition-all duration-300 overflow-hidden cursor-crosshair select-none group"
-      title="Interactive Spider-Man Pixel Avatar (Hover for color bloom & particle physics)"
+      className={`relative shrink-0 w-24 h-28 sm:w-36 sm:h-44 bg-transparent cursor-crosshair select-none group ${className}`}
+      title="Interactive Spider-Man Pixel Art — hover for color, click for pulse"
     >
-      {/* Subtle Blueprint Grid Background */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-25 dark:opacity-20"
-        style={{
-          backgroundImage: `linear-gradient(to right, rgba(120, 120, 120, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(120, 120, 120, 0.12) 1px, transparent 1px)`,
-          backgroundSize: "16px 16px",
-        }}
-      />
-
-      {/* Viewport Corner Crosshairs */}
-      <div aria-hidden="true" className="absolute top-2 right-2 text-[9px] font-mono text-zinc-300 dark:text-zinc-700 pointer-events-none select-none">
-        +
-      </div>
-      <div aria-hidden="true" className="absolute bottom-2 left-2 text-[9px] font-mono text-zinc-300 dark:text-zinc-700 pointer-events-none select-none">
-        +
-      </div>
+      {/* Minimal Precision Corner Reticles */}
+      <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-zinc-300/80 dark:border-zinc-700/80 group-hover:border-rose-500/70 transition-colors duration-300" />
+      <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-zinc-300/80 dark:border-zinc-700/80 group-hover:border-rose-500/70 transition-colors duration-300" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-zinc-300/80 dark:border-zinc-700/80 group-hover:border-rose-500/70 transition-colors duration-300" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-zinc-300/80 dark:border-zinc-700/80 group-hover:border-rose-500/70 transition-colors duration-300" />
 
       {/* Interactive Simulation Canvas */}
       <canvas

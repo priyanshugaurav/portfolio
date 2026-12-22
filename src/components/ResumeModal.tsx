@@ -45,7 +45,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         {/* Sticky Action Header */}
         <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-7 py-3 sm:py-3.5 bg-white/90 dark:bg-[#0c0c0e]/90 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-xs font-geist-mono font-medium text-zinc-600 dark:text-zinc-400">
               {resume.fileName}
             </span>

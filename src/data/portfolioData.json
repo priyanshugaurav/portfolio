@@ -2,12 +2,12 @@
   "personal": {
     "name": "Priyanshu Gaurav",
     "avatarUrl": "https://i.pinimg.com/736x/12/1f/bb/121fbb30a39c49b47bab7bf02c14eb5c.jpg",
-    "title": "Full-Stack Engineer & System Architect",
-    "tagline": "Building high-performance web applications, developer tools, and low-level runtime engines.",
+    "title": "Full Stack Developer",
+    "tagline": "I build web apps, dev tools, and small programs from scratch.",
     "roles": [
-      "Full-Stack Developer"
+      "Full Stack Developer"
     ],
-    "workMode": "Remote & Founding",
+    "workMode": "Remote",
     "avatarType": "spider",
     "chips": [
       {
@@ -28,23 +28,22 @@
     "timezoneLabel": "IST • UTC+5:30",
     "email": "info@priyanshugaurav.space",
     "availabilityStatus": "Available for work",
-    "availabilityTooltip": "Open to Full-Time & Founding Roles (Remote & Relocation)",
+    "availabilityTooltip": "Open to full time and founding roles (remote or relocation)",
     "bioParagraphs": [
-      "Full-stack developer who likes building things and figuring out how they work. I architect end-to-end applications with Next.js, React, Node.js, and TypeScript, build my own tools, and even made a JavaScript runtime called [NanoJS](https://github.com/priyanshugaurav). I've also built and shipped CRM and ERP software for businesses, with hands-on experience spanning from modern web applications to lower-level programming in C++ and even assembly.",
-      "// I use AI to work faster, but I actually know how every function works under the hood. I was shipping sites long before the AI boom."
+      "I am a full stack developer who builds web apps and low level systems. I have freelanced over 25 CRM and ERP software projects and write C++ and Assembly from scratch. I made [NanoJS](https://nanojs.priyanshugaurav.space), a custom JavaScript runtime in C++. Both this portfolio and [OrbitForm](https://orbitform.space) run on it.",
+      "// I use AI to save time, but I know how my code works and I can fix it without AI."
     ]
   },
   "social": {
     "github": "https://github.com/priyanshugaurav",
-    "twitter": "https://x.com",
-    "linkedin": "https://linkedin.com/in/priyanshugaurav",
-    "cal": "https://cal.com"
+    "twitter": "https://x.com/priyanshugrv",
+    "linkedin": "https://linkedin.com/in/priyanshugaurav"
   },
   "currentFocus": {
-    "label": "Building",
+    "label": "Runtime",
     "title": "NanoJS",
-    "detail": "Lightweight JS runtime & bytecode engine",
-    "url": "https://github.com/priyanshugaurav"
+    "detail": "Powers this portfolio & OrbitForm",
+    "url": "https://nanojs.priyanshugaurav.space"
   },
   "shippedLog": [
     {
@@ -52,7 +51,7 @@
       "project": "NanoJS",
       "description": "Lightweight JavaScript runtime and bytecode interpreter built in C++",
       "badge": "Personal Project",
-      "href": "https://github.com/priyanshugaurav"
+      "href": "https://nanojs.priyanshugaurav.space"
     },
     {
       "version": "v1.2",
@@ -64,16 +63,18 @@
     {
       "version": "v1.0",
       "project": "RolePilot",
-      "description": "Autonomous AI agent pipeline for automated job discovery & tailored applications",
-      "badge": "Personal & SaaS",
-      "href": "https://github.com/priyanshugaurav"
+      "description": "Job search helper built for a client",
+      "badge": "Freelance",
+      "href": "",
+      "note": "in 2 months"
     },
     {
       "version": "v1.1",
       "project": "QuickSchema",
-      "description": "Client mockup tool for instant REST & GraphQL test endpoints",
+      "description": "Mock API tool built for a client",
       "badge": "Freelance",
-      "href": "https://github.com/priyanshugaurav"
+      "href": "",
+      "note": "in 2 months"
     }
   ],
   "techStack": [
@@ -170,17 +171,17 @@
     {
       "id": "independent-builder",
       "company": "Independent / Builder",
-      "role": "Full-Stack & Systems Engineer",
-      "period": "2025 — Present",
+      "role": "Full Stack & Systems Developer",
+      "period": "2025 to Present",
       "isCurrent": true,
       "location": "Remote",
       "url": "https://github.com/priyanshugaurav",
       "monogram": "I",
-      "description": "Building and shipping independent developer tools and web software, focusing on systems programming, custom runtimes, and lightweight SaaS backends.",
+      "description": "Building my own developer tools and web apps, focusing on low level programming, custom runtimes, and simple backends.",
       "bullets": [
-        "Architected and shipped OrbitForm, a headless form backend and webhook engine supporting instant lead collection without backend setup.",
-        "Built NanoJS from scratch in C++ to experiment with language internals, implementing custom lexing, parsing, and a stack-based bytecode virtual machine.",
-        "Prototyping automated job-search agents and developer utility micro-tools with Next.js, Node.js, and TypeScript."
+        "Built and launched OrbitForm, a simple form backend and webhook tool with no backend setup.",
+        "Built NanoJS from scratch in C++ to learn how languages work, with a custom lexer, parser, and stack virtual machine.",
+        "Making small developer tools and job search automation apps with Next.js, Node.js, and TypeScript."
       ],
       "techIcons": [
         {
@@ -208,17 +209,17 @@
     {
       "id": "freelance-erp",
       "company": "Freelance / Contract",
-      "role": "Full-Stack Developer (CRM & ERP Systems)",
-      "period": "2023 — 2025",
+      "role": "Full Stack Developer (CRM & ERP)",
+      "period": "2023 to 2025",
       "isCurrent": false,
       "location": "Remote",
       "url": "",
       "monogram": "F",
-      "description": "Designed and shipped tailored CRM and ERP management software for business clients to streamline inventory, orders, and daily operations.",
+      "description": "Built custom CRM and ERP software for business clients to manage stock, orders, and daily work.",
       "bullets": [
-        "Delivered full-stack ERP solutions with role-based access control (RBAC), multi-tenant data isolation, and live operational dashboards.",
-        "Built fast relational and document schemas to handle order pipelines, customer records, and invoice generation with automated PDF exports.",
-        "Worked directly with business stakeholders to iterate on UI workflows, eliminating manual spreadsheet bottlenecks."
+        "Built complete ERP apps with role based access, separate client data, and live dashboards.",
+        "Designed fast databases for orders, customer records, and automatic PDF invoices.",
+        "Worked closely with business owners to make daily workflows simple and replace manual spreadsheets."
       ],
       "techIcons": [
         {
@@ -248,11 +249,13 @@
     {
       "id": "nanojs",
       "title": "NanoJS",
-      "subtitle": "Lightweight JS Runtime & Bytecode Engine",
+      "subtitle": "C++ JavaScript runtime & interpreter",
+      "domain": "nanojs.priyanshugaurav.space",
       "badge": "Personal Project",
-      "liveUrl": "https://github.com/priyanshugaurav",
-      "image": "/makedesign.png",
-      "summary": "A small JavaScript runtime and bytecode interpreter I built from scratch in C++ to really understand how JS runs under the hood. Handles lexing, parsing, and bytecode execution with quick startup.",
+      "liveUrl": "https://nanojs.priyanshugaurav.space",
+      "githubUrl": "https://github.com/priyanshugaurav",
+      "image": "/images/nanojs-dark.jpg",
+      "summary": "A JavaScript engine written from scratch in C++ to learn how JS works inside. It handles lexing, parsing, closures, async code, and an event loop with no extra libraries.",
       "metrics": [
         {
           "label": "Cold Start",
@@ -275,11 +278,13 @@
     {
       "id": "orbitform",
       "title": "OrbitForm",
-      "subtitle": "Headless Form Backend & Webhook Engine",
+      "subtitle": "Headless form backend",
+      "domain": "orbitform.space",
       "badge": "Personal Project",
       "liveUrl": "https://orbitform.space",
-      "image": "/roast.png",
-      "summary": "A dead-simple form backend and lead capture tool. Just point any HTML form action to OrbitForm and you get instant spam protection, email alerts, and webhook triggers with zero backend code.",
+      "githubUrl": "https://github.com/priyanshugaurav",
+      "image": "/images/orbitform.jpg",
+      "summary": "Put one URL in any HTML form action to get email alerts, spam blocking, webhooks, and analytics. No backend code needed.",
       "metrics": [
         {
           "label": "Setup Time",
@@ -302,93 +307,93 @@
     }
   ],
   "quote": {
-    "text": "You miss 100% of the shots you don't take.",
-    "author": "Wayne Gretzky",
-    "visitorCount": "38,178"
+    "text": "Make it work, make it right, make it fast.",
+    "author": "Kent Beck",
+    "baseCount": 114,
+    "visitorCount": "114"
   },
   "contact": {
     "heading": "Get in Touch",
-    "description": "Open to full-time engineering roles, founding teams, and select projects.",
+    "description": "Open to full time roles, founding teams, and select projects.",
     "email": "info@priyanshugaurav.space",
-    "calUrl": "https://cal.com",
     "status": "Open for Roles"
   },
   "resume": {
     "fileName": "Priyanshu_Gaurav_Resume.pdf",
     "name": "Priyanshu Gaurav",
-    "title": "Full-Stack Product Engineer & System Architect",
+    "title": "Full Stack Developer & Systems Builder",
     "location": "Jaipur, India",
     "email": "info@priyanshugaurav.space",
     "github": "https://github.com/priyanshugaurav",
     "githubDisplay": "github.com/priyanshugaurav",
     "linkedin": "https://linkedin.com/in/priyanshugaurav",
     "linkedinDisplay": "linkedin.com/in/priyanshugaurav",
-    "twitter": "https://x.com",
-    "twitterDisplay": "x.com/priyanshugaurav",
-    "summary": "Full-stack product engineer with proven expertise architecting high-throughput distributed systems, real-time streaming architectures, and high-craft user interfaces. Experienced taking zero-to-one products to tens of thousands of active users with an obsession for performance, sub-second latency, and clean systems design.",
+    "twitter": "https://x.com/priyanshugrv",
+    "twitterDisplay": "x.com/priyanshugrv",
+    "summary": "Full stack developer experienced in building fast web apps, simple backends, and clean user interfaces. Comfortable taking new products from idea to live users with a focus on speed and simple design.",
     "highlights": [
-      "Engineered production platforms handling 40,000+ monthly active users with zero downtime.",
-      "Architected custom in-house CDN caching tier that cut external bandwidth expenses by ~80%.",
-      "Designed real-time streaming SSE pipeline with sub-300ms time-to-first-token for vector synthesis.",
-      "Shipped 12+ production releases and open-source packages in React, TypeScript, and Node."
+      "Built live web platforms used by 40,000+ monthly active users with reliable uptime.",
+      "Set up a custom caching layer that cut bandwidth costs by around 80%.",
+      "Built live streaming pipelines with fast response times.",
+      "Shipped 12+ live releases and open source packages in React, TypeScript, and Node."
     ],
     "experience": [
       {
-        "role": "Full-Stack & Systems Engineer",
+        "role": "Full Stack & Systems Developer",
         "company": "Independent / Builder",
         "url": "https://github.com/priyanshugaurav",
-        "period": "2025 — Present",
-        "location": "Remote · Systems Engineering, Web Tooling, SaaS",
+        "period": "2025 to Present",
+        "location": "Remote · Systems, Web Tools, SaaS",
         "bullets": [
-          "Architected and shipped OrbitForm, a headless form backend and webhook engine supporting instant lead collection without backend setup.",
-          "Built NanoJS from scratch in C++ to experiment with language internals, implementing custom lexing, parsing, and a stack-based bytecode virtual machine.",
-          "Prototyping automated job-search agent pipelines and developer utility micro-tools with Next.js, Node.js, and TypeScript."
+          "Built and launched OrbitForm, a simple form backend and webhook tool with no backend setup.",
+          "Built NanoJS from scratch in C++ to learn how languages work, with a custom lexer, parser, and stack virtual machine.",
+          "Making small developer tools and job search automation apps with Next.js, Node.js, and TypeScript."
         ]
       },
       {
-        "role": "Full-Stack Developer (CRM & ERP Systems)",
+        "role": "Full Stack Developer (CRM & ERP)",
         "company": "Freelance / Contract",
         "url": "",
-        "period": "2023 — 2025",
-        "location": "Remote · Web Applications, Databases, Business Workflows",
+        "period": "2023 to 2025",
+        "location": "Remote · Web Apps, Databases, Business Tools",
         "bullets": [
-          "Delivered full-stack ERP solutions with role-based access control (RBAC), multi-tenant data isolation, and live operational dashboards.",
-          "Built fast relational and document schemas to handle order pipelines, customer records, and invoice generation with automated PDF exports.",
-          "Worked directly with business stakeholders to iterate on UI workflows, eliminating manual spreadsheet bottlenecks."
+          "Built complete ERP apps with role based access, separate client data, and live dashboards.",
+          "Designed fast databases for orders, customer records, and automatic PDF invoices.",
+          "Worked closely with business owners to make daily workflows simple and replace manual spreadsheets."
         ]
       }
     ],
     "projects": [
       {
         "name": "NanoJS",
-        "tag": "Lightweight JS Runtime & Bytecode Engine",
+        "tag": "Small JS Runtime & Interpreter",
         "stack": "C++ · Linux · Bytecode VM · Git",
-        "liveUrl": "https://github.com/priyanshugaurav",
+        "liveUrl": "https://nanojs.priyanshugaurav.space",
         "githubUrl": "https://github.com/priyanshugaurav",
-        "description": "Custom JavaScript runtime and bytecode interpreter built from scratch in C++ featuring a hand-rolled lexer, recursive descent parser, and stack-based virtual machine."
+        "description": "Custom JavaScript runtime built from scratch in C++ with a custom lexer, parser, and stack virtual machine."
       },
       {
         "name": "OrbitForm",
-        "tag": "Headless Form Backend & Webhook Engine",
+        "tag": "Simple Form Backend & Webhooks",
         "stack": "Next.js · TypeScript · Node.js · MongoDB",
         "liveUrl": "https://orbitform.space",
         "githubUrl": "https://github.com/priyanshugaurav",
-        "description": "Minimalist form backend allowing any static website or landing page to collect submissions with automatic honeypot spam protection, instant email alerts, and webhook forwarding."
+        "description": "Simple form backend that lets any static website collect form replies with spam blocking, email alerts, and webhooks."
       }
     ],
     "skills": {
-      "Frontend Engineering": "TypeScript, React, Next.js (App Router), Tailwind CSS, Framer Motion, HTML5, State Management (Zustand), Responsive UI",
-      "Backend & Distributed Systems": "Node.js, Express, WebSockets, Server-Sent Events (SSE), REST APIs, GraphQL, Nginx, Microservices Architecture",
-      "Databases & Cloud Infrastructure": "PostgreSQL, MongoDB, Redis, Docker, Cloudflare, AWS (S3, EC2), Git, Linux, CI/CD"
+      "Frontend": "TypeScript, React, Next.js, Tailwind CSS, Framer Motion, HTML5, Zustand, Responsive UI",
+      "Backend & Systems": "Node.js, Express, WebSockets, Server Sent Events, REST APIs, GraphQL, Nginx",
+      "Databases & Cloud": "PostgreSQL, MongoDB, Redis, Docker, Cloudflare, AWS (S3, EC2), Git, Linux, CI/CD"
     },
     "education": {
       "degree": "B.Tech in Computer Science & Engineering",
       "institution": "Poornima College of Engineering",
-      "period": "2021 — 2025",
+      "period": "2021 to 2025",
       "grade": "8.8 CGPA",
       "coursework": "Data Structures & Algorithms, Distributed Systems, Computer Networks, Operating Systems, Database Management Systems"
     },
-    "availability": "Available for Full-Time & Founding Roles (Remote & Relocation)"
+    "availability": "Open to full time and founding roles (remote or relocation)"
   },
   "caseStudies": {
     "nanojs": {
@@ -396,9 +401,10 @@
       "tagline": "A lightweight JavaScript runtime and bytecode interpreter I built from scratch in C++ to see how JS actually works under the hood.",
       "role": "Creator & Solo Developer",
       "status": "Active Project",
-      "year": "2024 — Present",
-      "domain": "github.com/priyanshugaurav",
-      "image": "/makedesign.png",
+      "year": "2024 to Present",
+      "domain": "nanojs.priyanshugaurav.space",
+      "image": "/images/nanojs-dark.jpg",
+      "liveUrl": "https://nanojs.priyanshugaurav.space",
       "githubUrl": "https://github.com/priyanshugaurav",
       "nextSlug": "orbitform",
       "nextTitle": "OrbitForm",
@@ -406,63 +412,63 @@
         {
           "value": "< 12ms",
           "label": "Cold Start",
-          "detail": "Instant bytecode VM execution",
+          "detail": "Fast bytecode VM startup",
           "badge": "Fast"
         },
         {
           "value": "~280 KB",
           "label": "Binary Size",
-          "detail": "Zero bloated third-party dependencies",
+          "detail": "No extra third party libraries",
           "badge": "Lean"
         },
         {
           "value": "100%",
           "label": "Custom Engine",
-          "detail": "Hand-written lexer, parser, and stack VM",
+          "detail": "Hand written lexer, parser, and stack VM",
           "badge": "Core"
         }
       ],
       "heading": "Why Build Another JavaScript Runtime?",
-      "problemText": "Most of us write JavaScript every single day, but huge runtimes like Node and V8 feel like black boxes full of complex C++ abstractions.",
-      "solutionText": "I wanted to understand everything from the ground up: how raw source text turns into tokens, how the AST is walked, how bytecode instructions get generated, and how a stack-based virtual machine evaluates them.",
+      "problemText": "Most of us write JavaScript every day, but big runtimes like Node and V8 feel like black boxes full of complex code.",
+      "solutionText": "I wanted to learn everything from the ground up: how code turns into tokens, how the AST is built, how bytecode is made, and how a stack virtual machine runs it.",
       "tags": [
         "C++ Core",
-        "Stack-Based VM",
+        "Stack VM",
         "Custom Bytecode",
         "Zero Dependencies"
       ],
       "highlights": [
         {
-          "title": "Hand-Rolled Lexer & Recursive Descent Parser",
-          "desc": "Tokenizes input and builds an abstract syntax tree without leaning on external parser generators like Lex or Yacc."
+          "title": "Custom Lexer & Parser",
+          "desc": "Reads code and builds a syntax tree without using external parser tools."
         },
         {
-          "title": "Bytecode Compiler & Virtual Machine",
-          "desc": "Flattens the AST into a compact bytecode stream and executes operations with a simple, high-speed stack VM."
+          "title": "Bytecode Compiler & VM",
+          "desc": "Turns the syntax tree into small bytecode instructions and runs them in a fast stack loop."
         },
         {
-          "title": "Custom Object & Memory Model",
-          "desc": "Implements basic prototype lookups, numbers, strings, and closures with manual memory management."
+          "title": "Simple Object & Memory Model",
+          "desc": "Supports basic prototypes, numbers, strings, and closures with direct memory handling."
         }
       ],
       "steps": [
         {
           "num": "01",
           "title": "Lexing & Tokenizing",
-          "desc": "Converts plain JS code strings into typed tokens while keeping line and column numbers for friendly errors."
+          "desc": "Turns plain JS text into tokens and tracks line numbers for clear error messages."
         },
         {
           "num": "02",
           "title": "AST Compilation",
-          "desc": "Parses grammar rules, handles operator precedence, and spits out clean bytecode instructions."
+          "desc": "Reads grammar rules and outputs clean bytecode instructions."
         },
         {
           "num": "03",
           "title": "Stack VM Execution",
-          "desc": "The virtual machine runs the opcodes in a tight loop, managing call frames and the evaluation stack."
+          "desc": "Runs each instruction in a tight loop while managing calls and the stack."
         }
       ],
-      "takeaway": "Building a runtime from scratch completely demystified language internals and made me a way sharper systems and full-stack programmer.",
+      "takeaway": "Building a runtime from scratch taught me how languages really work and made me a better developer.",
       "stack": [
         "C++",
         "Linux",
@@ -473,55 +479,55 @@
     "orbitform": {
       "title": "OrbitForm",
       "tagline": "A super clean form backend that gives any static website instant spam filtering, email notifications, and webhook forwarding with zero backend code.",
-      "role": "Creator & Full-Stack Developer",
+      "role": "Creator & Full Stack Developer",
       "status": "Live Product",
-      "year": "2024 — Present",
+      "year": "2024 to Present",
       "domain": "orbitform.space",
-      "image": "/roast.png",
+      "image": "/images/orbitform.jpg",
       "liveUrl": "https://orbitform.space",
       "nextSlug": "nanojs",
       "nextTitle": "NanoJS",
       "stats": [
         {
           "value": "< 2 min",
-          "label": "Integration Time",
-          "detail": "Just plug in the form action URL",
+          "label": "Setup Time",
+          "detail": "Just paste your form action URL",
           "badge": "Simple"
         },
         {
           "value": "99.9%",
           "label": "Reliability",
-          "detail": "Guaranteed webhook delivery with automatic retries",
+          "detail": "Reliable webhooks with automatic retries",
           "badge": "Solid"
         },
         {
           "value": "< 180ms",
-          "label": "Ingestion Latency",
-          "detail": "Quick response so submitters never wait",
+          "label": "Response Time",
+          "detail": "Fast reply so users never wait",
           "badge": "Snappy"
         }
       ],
       "heading": "Stop Building Form Backends From Scratch",
-      "problemText": "Every time you build a landing page, portfolio, or client site, you have to write another API route, wire up an email service, set up spam checks, and deal with broken CORS headers.",
-      "solutionText": "OrbitForm solves this in one line: point your form's action attribute to your unique OrbitForm endpoint, and you get automatic honeypot bot blocking, clean email notifications, and webhooks that ping Slack or Discord instantly.",
+      "problemText": "Every time you build a landing page, portfolio, or client site, you end up writing another API route, connecting email, adding spam checks, and fixing CORS.",
+      "solutionText": "OrbitForm fixes this in one line. Point your form action URL to OrbitForm and you get bot blocking, email alerts, and webhooks to Slack or Discord.",
       "tags": [
-        "Zero Backend Code",
-        "Automatic Spam Shield",
-        "Webhook Forwarding",
-        "Instant Email Alerts"
+        "No Backend Code",
+        "Spam Blocking",
+        "Webhooks",
+        "Email Alerts"
       ],
       "highlights": [
         {
-          "title": "Plug-and-Play Endpoints",
-          "desc": "Works with plain HTML, React, Next.js, Webflow, or Framer with zero SDKs or client libraries required."
+          "title": "Easy Endpoints",
+          "desc": "Works with plain HTML, React, Next.js, Webflow, or Framer with no extra libraries."
         },
         {
-          "title": "Built-In Spam & Honeypot Filtering",
-          "desc": "Catches bot submissions invisibly without annoying real visitors with slow Captchas."
+          "title": "Built In Spam Filtering",
+          "desc": "Blocks bots quietly without slow captchas for real visitors."
         },
         {
-          "title": "Instant Integrations & Webhooks",
-          "desc": "Forwards leads straight into Telegram, Discord, Slack, or any custom API with retry support."
+          "title": "Webhooks & Alerts",
+          "desc": "Sends replies straight to Telegram, Discord, Slack, or any API with retries."
         }
       ],
       "steps": [

@@ -409,7 +409,6 @@ export const CommitSnakeGame: React.FC = () => {
           <div className="px-4 py-3 sm:px-5 border-b border-zinc-200/70 dark:border-zinc-800/70 flex flex-wrap items-center justify-between gap-3 bg-zinc-100/50 dark:bg-zinc-900/50 text-xs">
             {/* Title & Live Status */}
             <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-700 dark:text-zinc-200 font-semibold">
                 Commit Snake
               </span>

@@ -42,10 +42,9 @@ export const HireabilityMatrix: React.FC = () => {
         {/* Clean Minimal Header */}
         <div className="flex items-center justify-between gap-3 mb-3 px-1">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
+            <h2 className="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
               Recent Shipped Log
-            </span>
+            </h2>
             <span className="text-zinc-300 dark:text-zinc-700 hidden sm:inline">·</span>
             <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 hidden sm:inline">
               Production Releases
@@ -60,17 +59,20 @@ export const HireabilityMatrix: React.FC = () => {
         <div className="divide-y divide-zinc-200/50 dark:divide-zinc-800/50">
           {shippedLog.map((item, idx) => {
             const badgeStyle = getBadgeStyles(item.badge);
-            return (
-              <a
-                key={idx}
-                href={item.href}
-                className="group flex items-center justify-between gap-3 py-2.5 px-2 -mx-2 rounded-lg hover:bg-zinc-100/60 dark:hover:bg-zinc-800/50 transition-colors"
-              >
+            const hasLink = Boolean(item.href);
+            const note = (item as { note?: string }).note;
+
+            const content = (
+              <>
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200/70 dark:border-zinc-700/60 shrink-0">
                     {item.version}
                   </span>
-                  <span className="text-xs sm:text-[13px] font-medium text-zinc-900 dark:text-zinc-100 group-hover:underline underline-offset-[3px] shrink-0">
+                  <span
+                    className={`text-xs sm:text-[13px] font-medium text-zinc-900 dark:text-zinc-100 shrink-0 ${
+                      hasLink ? "group-hover:underline underline-offset-[3px]" : ""
+                    }`}
+                  >
                     {item.project}
                   </span>
                   <span className="text-zinc-300 dark:text-zinc-700 hidden sm:inline">·</span>
@@ -86,19 +88,48 @@ export const HireabilityMatrix: React.FC = () => {
                     <span className={`w-1.5 h-1.5 rounded-full ${badgeStyle.dot} shrink-0`} />
                     <span>{item.badge}</span>
                   </span>
-                  <svg
-                    className="w-3.5 h-3.5 text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M7 17 17 7" />
-                    <path d="M7 7h10v10" />
-                  </svg>
+                  {hasLink ? (
+                    <svg
+                      className="w-3.5 h-3.5 text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  ) : note ? (
+                    <span className="font-mono text-[10.5px] text-zinc-400 dark:text-zinc-500 whitespace-nowrap">
+                      {note}
+                    </span>
+                  ) : null}
                 </div>
+              </>
+            );
+
+            if (!hasLink) {
+              return (
+                <div
+                  key={idx}
+                  className="flex items-center justify-between gap-3 py-2.5 px-2 -mx-2 rounded-lg"
+                >
+                  {content}
+                </div>
+              );
+            }
+
+            return (
+              <a
+                key={idx}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 py-2.5 px-2 -mx-2 rounded-lg hover:bg-zinc-100/60 dark:hover:bg-zinc-800/50 transition-colors"
+              >
+                {content}
               </a>
             );
           })}

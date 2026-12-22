@@ -56,12 +56,18 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+    if (data?.title) {
+      document.title = `${data.title} | Priyanshu Gaurav`;
+    }
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onBack();
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [projectSlug, onBack]);
+    return () => {
+      document.title = "Priyanshu Gaurav | Full Stack Developer, NanoJS & OrbitForm";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [projectSlug, onBack, data?.title]);
 
   if (!data) return null;
 
@@ -101,7 +107,6 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             {data.year}
           </span>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-geist-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>{data.status}</span>
           </div>
         </div>

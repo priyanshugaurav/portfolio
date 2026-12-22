@@ -32,7 +32,6 @@ export const TechStack: React.FC = () => {
         {/* Card Header with Inline Minimal Category Filters */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5 px-1 pb-3 border-b border-zinc-200/50 dark:border-zinc-800/60">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <h2 className="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
               Tech Stack
             </h2>

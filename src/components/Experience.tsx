@@ -14,7 +14,7 @@ export const Experience: React.FC = () => {
             Experience
           </h2>
           <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">
-            {experience[experience.length - 1]?.period.split("—")[0].trim()} — Present
+            {experience[experience.length - 1]?.period.split("to")[0].trim()} to Present
           </span>
         </div>
 
@@ -69,7 +69,6 @@ export const Experience: React.FC = () => {
 
                       {job.isCurrent ? (
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shrink-0 self-start sm:self-auto">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           {job.period}
                         </span>
                       ) : (

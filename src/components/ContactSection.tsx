@@ -36,7 +36,7 @@ export const ContactSection: React.FC = () => {
       formData.append("access_key", web3formsKey);
     }
     formData.append("from_name", name);
-    formData.append("subject", subject || "New Contact Message - priyanshugaurav.space");
+    formData.append("subject", subject || "New Contact Message | priyanshugaurav.space");
 
     try {
       const response = await fetch(endpoint, {
@@ -89,7 +89,7 @@ export const ContactSection: React.FC = () => {
                   {contact.heading || "Get in Touch"}
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 mb-6 leading-relaxed">
-                  {contact.description || "Open to full-time engineering roles, founding teams, and select projects."}
+                  {contact.description || "Open to full time roles, founding teams, and select projects."}
                 </p>
 
                 {/* Minimalist Contact Channels */}
@@ -109,22 +109,6 @@ export const ContactSection: React.FC = () => {
                       {emailCopied ? "Copied! ✓" : "Copy"}
                     </button>
                   </div>
-
-                  {/* Strategy Call via Cal.com */}
-                  {contact.calUrl && (
-                    <div className="flex items-center justify-between py-2 border-b border-zinc-200/60 dark:border-zinc-800/60">
-                      <span className="text-zinc-500 dark:text-zinc-400">Strategy Call</span>
-                      <a
-                        href={contact.calUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-xs text-zinc-800 dark:text-zinc-200 hover:text-black dark:hover:text-white transition-colors"
-                      >
-                        <span>Cal.com</span>
-                        <span className="text-[10px]">↗</span>
-                      </a>
-                    </div>
-                  )}
 
                   {/* Social Links */}
                   <div className="flex items-center justify-between py-2">
@@ -167,7 +151,6 @@ export const ContactSection: React.FC = () => {
               {/* Status Signal */}
               <div className="pt-4 mt-6 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   <span>Available for immediate start</span>
                 </div>
                 <span className="text-zinc-400 dark:text-zinc-500 hidden sm:inline">&lt; 24h reply</span>
@@ -211,7 +194,7 @@ export const ContactSection: React.FC = () => {
                   <input
                     type="text"
                     name="subject"
-                    placeholder="Subject (e.g. Full-Time Role, Project Inquiry)"
+                    placeholder="Subject (e.g. Full time role, Project inquiry)"
                     required
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}

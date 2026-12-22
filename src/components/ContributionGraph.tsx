@@ -54,7 +54,6 @@ export const ContributionGraph: React.FC = () => {
             </p>
           </div>
           <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border border-zinc-200/70 dark:border-zinc-700/60">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             1,136 Commits
           </span>
         </div>
@@ -112,7 +111,7 @@ export const ContributionGraph: React.FC = () => {
                   <span className="font-medium" style={{ color: "var(--color-ds-gray-800)" }}>
                     1,136
                   </span>{" "}
-                  CONTRIBUTIONS <span className="hidden md:inline-block">· 2025–26</span>
+                  CONTRIBUTIONS <span className="hidden md:inline-block">· 2025 to 26</span>
                 </div>
 
                 <div className="flex items-center gap-1.5">
